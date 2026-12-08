@@ -521,6 +521,27 @@
     /* ---- meja ---- */
     getTables: function () { return Store.list('tables').sort(function (a, b) { return a.code.localeCompare(b.code, undefined, { numeric: true }); }); },
     getTableByCode: function (code) { code = (code || '').toLowerCase(); return Store.list('tables').filter(function (t) { return t.code.toLowerCase() === code; })[0] || null; },
+    /** Samakan variasi kode dari QR/Google Lens: "meja 23", "meja_23", "MEJA%2023", "23" → MEJA-23 */
+    normalizeTableCode: function (raw) {
+      var c = String(raw == null ? '' : raw);
+      try { c = decodeURIComponent(c); } catch (e) {}
+      c = c.replace(/\+/g, ' ').trim().toUpperCase();
+      var m = c.match(/^(?:MEJA|TABLE|TBL)?[\s_\-]*0*(\d{1,3})$/);
+      return m ? 'MEJA-' + ('0' + m[1]).slice(-2) : c.replace(/[\s_]+/g, '-');
+    },
+    /** Pemulihan untuk perangkat pelanggan: bila menu/meja kosong (browser baru, data dikosongkan,
+        atau tidak bisa membaca LocalStorage di Google Lens/in-app browser), isi dengan data awal
+        agar halaman menu tidak kosong. Tidak menyentuh data yang sudah ada. */
+    ensurePublicData: function () {
+      var seed = null, did = false;
+      function pick() { return seed || (seed = buildSeed()); }
+      try {
+        if (!Store.list('menus').length) { rawWrite('menus', pick().menus); did = true; }
+        if (!Store.list('categories').length) { rawWrite('categories', pick().categories); did = true; }
+        if (!Store.list('tables').length) { rawWrite('tables', pick().tables); did = true; }
+      } catch (e) {}
+      return did;
+    },
     saveTable: function (t) {
       var dup = Store.list('tables').filter(function (x) { return x.id !== t.id && x.code.toLowerCase() === (t.code || '').toLowerCase(); })[0];
       if (dup) throw StoreError('Kode meja "' + t.code + '" sudah dipakai.', 'VALIDATION');

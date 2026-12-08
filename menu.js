@@ -132,8 +132,7 @@
 
     resolveTable: function (param) {
       if (!param) return null;
-      var t = Store.getTableByCode(param);
-      if (!t && /^\d+$/.test(param)) t = Store.getTableByCode('MEJA-' + ('0' + param).slice(-2));
+      var t = Store.getTableByCode(param) || Store.getTableByCode(Store.normalizeTableCode(param));
       return t;
     },
 
@@ -141,6 +140,8 @@
       var root = $('#app'); CM.root = root;
       var params = new URLSearchParams(location.search), st = CM.state;
       var tp = params.get('table');
+      // Perangkat pelanggan baru / data kosong (mis. dibuka lewat Google Lens): isi data awal dulu
+      try { Store.ensurePublicData(); } catch (e) {}
       if (params.get('type') === 'takeaway' || (tp || '').toUpperCase() === 'BUNGKUS') { st.type = 'takeaway'; st.tableCode = ''; }
       else if (tp) {
         var t = CM.resolveTable(tp);
