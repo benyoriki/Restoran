@@ -132,8 +132,7 @@
 
     resolveTable: function (param) {
       if (!param) return null;
-      var t = Store.getTableByCode(param) || Store.getTableByCode(Store.normalizeTableCode(param));
-      return t;
+      return Store.getTableByCode(param) || Store.getTableByCode(Store.normalizeTableCode(param)) || Store.ensureTable(param);
     },
 
     init: function () {

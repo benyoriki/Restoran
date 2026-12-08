@@ -536,11 +536,22 @@
       var seed = null, did = false;
       function pick() { return seed || (seed = buildSeed()); }
       try {
-        if (!Store.list('menus').length) { rawWrite('menus', pick().menus); did = true; }
+        var anyShown = Store.list('menus').some(function (m) { return m.active !== false; });
+        if (!anyShown) { rawWrite('menus', pick().menus); did = true; }
         if (!Store.list('categories').length) { rawWrite('categories', pick().categories); did = true; }
         if (!Store.list('tables').length) { rawWrite('tables', pick().tables); did = true; }
       } catch (e) {}
       return did;
+    },
+    /** Daftarkan meja dari kode QR bila belum ada, agar scan QR selalu langsung menampilkan meja. */
+    ensureTable: function (rawCode) {
+      var code = Store.normalizeTableCode(rawCode);
+      if (!/^[A-Z0-9\-_]{2,24}$/.test(code) || code === 'BUNGKUS') return null;
+      var t = Store.getTableByCode(code);
+      if (t) return t;
+      var num = code.match(/^MEJA-(\d+)$/);
+      try { return Store.saveTable({ code: code, name: num ? 'Meja ' + num[1] : code, capacity: 4, active: true }); }
+      catch (e) { return null; }
     },
     saveTable: function (t) {
       var dup = Store.list('tables').filter(function (x) { return x.id !== t.id && x.code.toLowerCase() === (t.code || '').toLowerCase(); })[0];
