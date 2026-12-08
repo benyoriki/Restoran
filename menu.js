@@ -140,7 +140,9 @@
       var params = new URLSearchParams(location.search), st = CM.state;
       var tp = params.get('table');
       // Perangkat pelanggan baru / data kosong (mis. dibuka lewat Google Lens): isi data awal dulu
-      try { Store.ensurePublicData(); } catch (e) {}
+      try { Store.ensurePublicData(); } catch (e) { console.warn('ensurePublicData gagal', e); }
+      // Bila masih kosong (penyimpanan penuh/terblokir), pakai menu bawaan di memori
+      try { if (!Menu.visible().length) Store.useMemorySeed(); } catch (e) { console.warn('useMemorySeed gagal', e); }
       if (params.get('type') === 'takeaway' || (tp || '').toUpperCase() === 'BUNGKUS') { st.type = 'takeaway'; st.tableCode = ''; }
       else if (tp) {
         var t = CM.resolveTable(tp);
@@ -172,6 +174,7 @@
         else if (act === 'cart') CartUI.open({ onChange: CM.render });
         else if (act === 'table') CM.pickTable(false);
         else if (act === 'reorder') CM.reorder(id);
+        else if (act === 'restore') { try { if (!Store.ensurePublicData() || !Menu.visible().length) Store.useMemorySeed(); } catch (er) { Store.useMemorySeed(); } CM.render(); }
         else if (act === 'clearq') { CM.state.q = ''; CM.render(); }
         else if (act === 'theme') App.Theme.toggle();
       });
@@ -278,6 +281,7 @@
     },
     gridHtml: function () {
       var list = CM.filtered();
+      if (!list.length && !Menu.visible().length) return '<div class="grid-empty">' + App.UI.empty('utensils-crossed', 'Menu belum dimuat', 'Ketuk tombol di bawah untuk memuat ulang daftar menu.', '<button class="btn btn-primary" data-act="restore">Muat ulang menu</button>') + '</div>';
       if (!list.length) return '<div class="grid-empty">' + App.UI.empty('search-x', 'Menu tidak ditemukan', 'Coba kata kunci atau kategori lain.', '<button class="btn btn-soft" data-act="cat" data-cat="all">Tampilkan semua menu</button>') + '</div>';
       return list.map(CM.cardHtml).join('');
     },

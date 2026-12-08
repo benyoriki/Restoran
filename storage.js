@@ -543,6 +543,24 @@
       } catch (e) {}
       return did;
     },
+    /** Cadangan terakhir: bila LocalStorage penuh/terblokir/rusak sehingga menu tetap kosong,
+        pakai data awal di memori (tidak disimpan) agar menu & meja tetap tampil. */
+    useMemorySeed: function () {
+      var seed = buildSeed(), mem = {}, cur = null;
+      try { cur = adapter.read('settings'); } catch (e) {}
+      if (cur && cur.restaurant) seed.settings = Object.assign({}, seed.settings, cur);
+      COLLECTIONS.concat(DOCS).forEach(function (k) { if (seed[k] !== undefined) mem[k] = JSON.stringify(seed[k]); });
+      adapter = {
+        name: 'memory',
+        read: function (k) { var r = mem[k]; if (r == null) return null; try { return JSON.parse(r); } catch (e) { return null; } },
+        write: function (k, v) { mem[k] = JSON.stringify(v); },
+        remove: function (k) { delete mem[k]; },
+        keys: function () { return Object.keys(mem); },
+        usedBytes: function () { return 0; }
+      };
+      cache = {}; Store.memoryMode = true;
+      return true;
+    },
     /** Daftarkan meja dari kode QR bila belum ada, agar scan QR selalu langsung menampilkan meja. */
     ensureTable: function (rawCode) {
       var code = Store.normalizeTableCode(rawCode);
@@ -686,5 +704,5 @@
   global.Store = Store;
   global.ImageStore = ImageStore;
   global.StoreValidators = validators;
-  Store.init();
+  try { Store.init(); } catch (e) { console.warn("Store.init gagal:", e && e.message); }
 })(window);
