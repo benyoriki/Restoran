@@ -1,9 +1,9 @@
 /* Service worker — Ayam Kampung & Sambal Merintih
    Strategi: halaman/JS/CSS = network-first (selalu terbaru, cadangan offline dari cache);
    gambar/ikon = cache-first. Data pesanan ada di LocalStorage, tidak disentuh service worker. */
-var VERSION = 'smr-v4';
+var VERSION = 'smr-v5';
 var CORE = ['./', 'index.html', 'menu.html', 'order.html', 'login.html', 'admin.html', 'kitchen.html', 'manifest.webmanifest',
-  'style.css', 'landing.css', 'responsive.css', 'dashboard.css', 'splash.css',
+  'style.css', 'landing.css', 'responsive.css', 'modern.css', 'dashboard.css', 'splash.css',
   'storage.js', 'app.js', 'qris.js', 'menu.js', 'cart.js', 'orders.js', 'dashboard.js', 'finance.js', 'reports.js', 'qr.js', 'settings.js', 'pwa.js',
   'vendor/lucide.min.js', 'vendor/qrcode.js',
   'assets/icon-192.png', 'assets/icon-512.png', 'assets/logo.png', 'assets/hero-photo.jpg', 'assets/favicon-32.png', 'og-image.jpg'];

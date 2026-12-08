@@ -1,0 +1,64 @@
+/* modern.css — tampilan pelanggan 2027: ringan (CSS saja), HP & PC. Dimuat setelah responsive.css */
+.cust-body{--r-card:20px;--glass:color-mix(in srgb,var(--surface) 80%,transparent);background:var(--bg)}
+.cust-body #app.cust-app{max-width:1180px;box-shadow:none!important;background:transparent}
+.cust-shell{padding-bottom:168px}
+
+/* header kaca */
+.cust-head{padding:10px 16px;background:var(--glass);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
+.cust-logo{width:42px;height:42px;border-radius:13px}
+.cust-brand h1{font-size:16px;letter-spacing:-.01em}
+.cust-brand p{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust-brand p>*{flex:none}
+.icon-btn{border-radius:12px}
+
+/* baris meja & jam */
+.cust-sub{padding:12px 16px 2px;flex-wrap:nowrap}
+.chip-table{padding:7px 12px;border-radius:999px;font-size:13px;gap:6px;background:var(--charcoal);color:#fff;box-shadow:0 6px 16px rgba(23,18,16,.22)}
+.chip-table b{font-weight:700}.chip-table svg,.chip-table i{width:16px;height:16px}
+.open-now{font-size:12px;white-space:nowrap;margin-left:auto}
+
+/* kategori */
+.cat-pills{gap:8px;padding:12px 16px;scroll-padding-inline:16px;scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.pill{padding:8px 16px;font-size:13.5px;border-color:transparent;background:var(--surface);box-shadow:var(--shadow-sm)}
+.pill.on{background:var(--charcoal);border-color:var(--charcoal);box-shadow:0 6px 16px rgba(23,18,16,.25)}
+
+/* kartu menu — HP: daftar horizontal, lebih padat */
+.food-grid{grid-template-columns:1fr;gap:12px;padding:4px 16px}
+.food-card{display:grid;grid-template-columns:112px 1fr;border-radius:var(--r-card);padding:8px;gap:12px;border-color:transparent;box-shadow:var(--shadow-sm);align-items:stretch}
+.food-img{aspect-ratio:1;border-radius:14px;align-self:start}
+.food-img .tags{top:6px;left:6px}.tag{padding:2px 7px;font-size:10.5px;border-radius:7px}
+.food-body{padding:2px 4px 2px 0;gap:2px}
+.food-body h3{font-size:15px;letter-spacing:-.01em}
+.food-body p{font-size:12.5px;min-height:0;-webkit-line-clamp:2}
+.food-foot{padding-top:6px}
+.price b{font-size:15px;white-space:nowrap;color:var(--primary-600)}.price s{white-space:nowrap}
+.add-btn{width:36px;height:36px;box-shadow:0 6px 14px rgba(225,29,46,.35)}
+.stepper{padding:2px}.stepper button{width:28px;height:28px}
+
+/* keranjang & navigasi melayang */
+.bottom-nav{width:min(460px,calc(100% - 20px));bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(23,18,16,.18);padding:6px}
+.bottom-nav button{border-radius:16px;padding:7px 0;transition:background .15s,color .15s}
+.bottom-nav button.on{background:var(--primary-soft)}
+.cart-bar{width:min(460px,calc(100% - 20px));bottom:calc(86px + env(safe-area-inset-bottom));border-radius:18px;padding:13px 18px;background:linear-gradient(135deg,var(--primary),var(--primary-700))}
+
+/* tablet */
+@media(min-width:640px){
+  .food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:6px 24px}
+  .cust-head,.cust-sub{padding-inline:24px}.cat-pills{padding-inline:24px;scroll-padding-inline:24px}
+}
+/* PC: kartu vertikal, grid lebar */
+@media(min-width:960px){
+  .cust-head{padding:14px 32px}.cust-logo{width:48px;height:48px}.cust-brand h1{font-size:19px}
+  .cust-sub{padding:18px 32px 4px}.cat-pills{padding:14px 32px;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .food-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding:8px 32px}
+  .food-card{display:flex;padding:0;gap:0;transition:transform .25s var(--ease),box-shadow .25s}
+  .food-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .food-img{aspect-ratio:16/11;border-radius:0;align-self:auto}
+  .food-body{padding:14px 16px 16px;gap:4px}
+  .food-body h3{font-size:16.5px}.price b{font-size:17px}
+  .add-btn{width:40px;height:40px}.stepper button{width:32px;height:32px}
+  .bottom-nav{width:480px}.cart-bar{width:480px}
+  .demo-note{margin-inline:32px}
+}
+@media(min-width:1400px){.cust-body #app.cust-app{max-width:1360px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
